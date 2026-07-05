@@ -1,0 +1,9 @@
+[project]
+name = "my-two-env-project"
+version = "0.1.0"
+description = "Built with Claude; runs its own inference on ZAI/GLM."
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40",
+    "python-dotenv>=1.0",
+]

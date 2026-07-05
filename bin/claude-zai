@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Standalone Mode 2: Claude Code with inference routed to your ZAI GLM plan.
+# Same behavior as the sourced `claude-zai` function in ../env.sh.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck disable=SC1091
+source "$ROOT/env.sh"
+claude-zai "$@"
