@@ -39,7 +39,7 @@ cat <<EOF
 ✔ $TARGET is ready.
 
 Next:
-  1. edit $TARGET/.env — paste your real ZAI_API_KEY (the .env stays local; it's gitignored)
+  1. cd $TARGET && ./setup.sh        # or just paste your key into .env (ZAI_API_KEY=)
   2. cd $TARGET && uv run python check.py --call     # proves the wiring end-to-end
   3. uv run python example.py "your first prompt"    # your program, GLM inference
   4. code with Claude on it: claude-real (quality) or claude-zai (volume)

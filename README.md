@@ -20,27 +20,49 @@ Everything reads one gitignored `.env`. There is nothing else to configure.
 
 ## Install
 
-**You need two things first:** [Claude Code](https://code.claude.com) installed
-and logged in (`claude login`), and a key from a
-[ZAI GLM Coding Plan](https://z.ai/subscribe).
-
-Then:
+You need [Claude Code](https://code.claude.com) installed, and a key from a
+[ZAI GLM Coding Plan](https://z.ai/subscribe). Then:
 
 ```bash
 git clone https://github.com/BlackBox-ai-lab/claude-two-env-starter
 cd claude-two-env-starter
-cp .env.example .env
+./setup.sh
 ```
 
-Open `.env` and paste your ZAI key into `ZAI_API_KEY=`. **That is the only line
-you change** — every other value in the file already works.
+`./setup.sh` does the whole thing:
+
+1. **Makes your `.env`** — you don't copy anything.
+2. **Authorizes Claude Code on your Anthropic plan** — it runs `claude
+   setup-token`, opens your browser, and **writes the token into `.env` for
+   you**. Nothing to copy or paste. (Say no if you like — plain `claude login`
+   is all interactive use needs; the token only matters for headless runs like
+   cron or CI.)
+3. **Asks for your ZAI key** and saves it. This is the one value you type.
+
+Then:
 
 ```bash
 source env.sh        # you now have: claude-real, claude-zai, new-project.sh
 ```
 
-That's it. Add `source /path/to/env.sh` to your `.bashrc` to get the commands in
-every shell. (Prefer executables to shell functions? `bin/claude-real` and
+That's it. Your keys live in `.env`, which is gitignored — they never leave your
+machine, and nothing is ever printed to your terminal. `./setup.sh` is safe to
+re-run: it skips anything you've already set and never overwrites a key.
+
+<details>
+<summary>Prefer to do it by hand?</summary>
+
+```bash
+cp .env.example .env
+```
+
+Open `.env` and paste your key after `ZAI_API_KEY=`. That's the only line you
+have to change — every other value already works. `CLAUDE_CODE_OAUTH_TOKEN=` is
+optional and only used for headless runs; generate one with `claude setup-token`.
+</details>
+
+Add `source /path/to/env.sh` to your `.bashrc` to get the commands in every
+shell. (Prefer executables to shell functions? `bin/claude-real` and
 `bin/claude-zai` are the same thing.)
 
 ## Mode 1 — `claude-real`: your Anthropic subscription
