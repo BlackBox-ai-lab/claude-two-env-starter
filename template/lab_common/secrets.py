@@ -1,7 +1,7 @@
 """Load this project's secrets from the repo-root .env — nothing else.
 
 Call `load_secrets()` once at process start. It reads `.env` (plain dotenv,
-no vault, no secrets manager) and injects the values onto `os.environ`
+plain dotenv) and injects the values onto `os.environ`
 (your declared values win over whatever the parent shell inherited).
 
 Self-check (never prints secret values):

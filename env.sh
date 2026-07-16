@@ -12,7 +12,7 @@
 # Prefer not sourcing? bin/claude-real and bin/claude-zai are the same thing
 # as standalone executables.
 #
-# This file only ever reads .env (plain dotenv). No vault, no secrets manager.
+# This file only ever reads .env (plain dotenv).
 # If .env doesn't exist yet: cp .env.example .env and fill it in.
 
 _two_env_root() {

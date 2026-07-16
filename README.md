@@ -16,22 +16,32 @@ right one on purpose:
 | 2 | `claude-zai` | The **same** Claude Code CLI, inference on your **ZAI/GLM plan** — **free Claude coding**: vibe code forever on the flat fee |
 | 3 | `./new-project.sh` | A ready-to-code project whose **own runtime inference** routes to GLM |
 
-No vault, no secrets manager, no cleverness. Everything reads one gitignored
-`.env`.
+Everything reads one gitignored `.env`. There is nothing else to configure.
 
-## Install (about 60 seconds)
+## Install
+
+**You need two things first:** [Claude Code](https://code.claude.com) installed
+and logged in (`claude login`), and a key from a
+[ZAI GLM Coding Plan](https://z.ai/subscribe).
+
+Then:
 
 ```bash
-git clone <this-repo> && cd claude-two-env-starter
-cp .env.example .env        # paste your ZAI key (one value)
-source env.sh               # gives you claude-real + claude-zai
+git clone https://github.com/BlackBox-ai-lab/claude-two-env-starter
+cd claude-two-env-starter
+cp .env.example .env
 ```
 
-Prerequisites: [Claude Code](https://code.claude.com) installed and logged in
-(`claude login`), and a [ZAI GLM Coding Plan](https://z.ai/subscribe) key.
-Add `source /path/to/env.sh` to your `.bashrc` if you want the commands
-everywhere. (Prefer standalone executables over shell functions? `bin/claude-real`
-and `bin/claude-zai` are the same thing.)
+Open `.env` and paste your ZAI key into `ZAI_API_KEY=`. **That is the only line
+you change** — every other value in the file already works.
+
+```bash
+source env.sh        # you now have: claude-real, claude-zai, new-project.sh
+```
+
+That's it. Add `source /path/to/env.sh` to your `.bashrc` to get the commands in
+every shell. (Prefer executables to shell functions? `bin/claude-real` and
+`bin/claude-zai` are the same thing.)
 
 ## Mode 1 — `claude-real`: your Anthropic subscription
 
@@ -79,11 +89,20 @@ tokens. Mode 3 gives every new project the split by default:
 ```bash
 ./new-project.sh ~/code/my-agent-thing
 cd ~/code/my-agent-thing
-# paste your ZAI key into .env, then prove the wiring end to end:
+```
+
+The new project gets its own `.env` — paste your key into `ZAI_API_KEY=` the
+same way, then prove the whole thing works end to end:
+
+```bash
 uv run python check.py --call
 # → live glm-5.2 reply: 'ZAI OK'
+
 uv run python example.py "your first prompt"
 ```
+
+If you forget the key, `check.py` tells you so in one line instead of throwing a
+stack trace at you.
 
 Inside the template: `lab_common/secrets.py` (loads `.env`, nothing else) and
 `lab_common/zai.py` (`configure_zai_inference()` — routes the Anthropic SDK /
@@ -101,22 +120,17 @@ configure_zai_inference()
 Then you develop that project the same way: `claude-real` when you want the
 best builder, `claude-zai` when it's volume work.
 
-## The sharp edges (a setup guide that hides them is lying to you)
+## Good to know
 
-- **Don't use `glm-5.2[1m]`.** z.ai's own docs suggest that long-context id;
-  feeding Claude Code the literal string gets you a 400 — unknown model. Use
-  plain `glm-5.2`.
-- **Env vars outrank your login.** If Claude Code seems to be answering from
-  the wrong provider, some `ANTHROPIC_*` variable is set in your shell. That
-  precedence is exactly what these wrappers manage — but it applies to
-  anything else you export too.
-- **The printed cost line isn't your bill.** On GLM, Claude Code prices
-  tokens against a generic table. ZAI is a flat fee; the number is a guess.
-- **ZAI limits concurrent agents.** Design your processes to run more
-  sequentially, and stay inside the terms of service. Agents have all the
-  time in the world — just don't tell them to all work at the same time.
-- **Prices move.** Check [z.ai/subscribe](https://z.ai/subscribe) — the only
-  number that matters.
+- **If Claude Code answers from the wrong provider**, an `ANTHROPIC_*` variable
+  is set in your shell — env vars outrank your login. That's exactly what
+  `claude-real` and `claude-zai` manage for you. Use them and it's a non-issue.
+- **The cost line Claude Code prints isn't your bill.** On GLM it's priced
+  against a generic table. ZAI is a flat fee — the number is a guess, ignore it.
+- **Don't run a swarm.** ZAI limits concurrent sessions. Let agents run longer
+  rather than all at once, and stay inside the terms of service.
+- **Prices move.** [z.ai/subscribe](https://z.ai/subscribe) is the only number
+  that matters.
 
 ---
 

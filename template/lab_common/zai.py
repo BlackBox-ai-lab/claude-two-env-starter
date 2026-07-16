@@ -24,8 +24,9 @@ import os
 
 ZAI_ANTHROPIC_BASE_URL = "https://api.z.ai/api/anthropic"
 
-# Tier -> GLM map. Overridable from .env (ZAI_*_MODEL); do NOT use the
-# "[1m]" long-context suffix z.ai's docs suggest — the literal id 400s.
+# Tier -> GLM map. Overridable from .env (ZAI_*_MODEL).
+# Ask by ALIAS (opus/sonnet/haiku) and let this resolve it — a raw glm-* id
+# can stick as your global default and break your next claude-real session.
 ZAI_MODEL_MAP = {
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5.2",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm-5-turbo",

@@ -29,24 +29,24 @@ def main() -> None:
     found = load_secrets()
     print(f".env found = {found}")
 
+    # Bail BEFORE configure_zai_inference() — with no key it raises, and a raw
+    # traceback is exactly what someone who just cloned this does not need.
     key = os.getenv("ZAI_API_KEY")
-    placeholder = _is_placeholder(key)
+    if _is_placeholder(key):
+        print("ZAI_API_KEY = not set yet\n")
+        print("Next step: open .env and paste your key after ZAI_API_KEY=")
+        print("  Get one at https://z.ai/manage-apikey/apikey-list")
+        print("  (needs a GLM Coding Plan: https://z.ai/subscribe)")
+        print("\nThen run this again:  uv run python check.py --call")
+        sys.exit(1)
+
     # Confirm the key is reachable WITHOUT printing its value.
-    status = "present" if not placeholder else "PLACEHOLDER — not your real key yet"
-    print(f"ZAI_API_KEY = {status}")
+    print("ZAI_API_KEY = present")
 
     configure_zai_inference()
     print("\nZAI inference routing:")
     for k, v in zai_inference_summary().items():
         print(f"  {k:20} = {v}")
-
-    if placeholder:
-        print(
-            "\n>> Next step: open .env and replace ZAI_API_KEY with your real key.\n"
-            "   Get one from https://z.ai/manage-apikey/apikey-list (GLM Coding Plan).\n"
-            "   Then re-run:  uv run python check.py --call"
-        )
-        sys.exit(1)
 
     if "--call" not in sys.argv:
         print("\n(pass --call to make one tiny live GLM request)")
